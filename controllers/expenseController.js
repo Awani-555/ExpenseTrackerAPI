@@ -35,7 +35,7 @@ exports.createExpense = async (req, res) => {
 // @access  Private
 exports.getExpenses = async (req, res) => {
   try {
-    const { filter, startDate, endDate } = req.query;
+    const { filter, startDate, endDate,category } = req.query;
 
     // Build base query: fetch only expenses of the logged-in user
     const query = { user: req.user._id };
@@ -66,6 +66,9 @@ exports.getExpenses = async (req, res) => {
           };
         }
         break;
+    }
+      if (category) {
+      query.category = category;
     }
 
     // Fetch expenses from DB, most recent first
